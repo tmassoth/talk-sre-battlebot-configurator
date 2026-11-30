@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Box, Typography, Button, Link } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import SportsEsportsIcon from "@mui/icons-material/SportsEsports";
 import { Link as RouterLink, useParams, useNavigate, Navigate } from "react-router-dom";
 import {
   VEHICLE_TYPES,
@@ -122,6 +123,22 @@ export default function ConfigurePage() {
   };
 
   const ptLabel = powertrain.charAt(0).toUpperCase() + powertrain.slice(1);
+
+  // Hands the current configuration over to the playground, which runs as a
+  // dedicated service proxied under /playground/ (full page navigation, not a
+  // React route).
+  const handleExperience = () => {
+    const params = new URLSearchParams({
+      class: vehicle.key,
+      classLabel: vehicle.label,
+      color: selectedColor.hex,
+      colorLabel: selectedColor.label,
+      weapon: selectedEngine.label,
+      power: powertrain,
+      powerLabel: ptLabel,
+    });
+    window.location.assign(`/playground/?${params.toString()}`);
+  };
 
   return (
     <Box
@@ -388,10 +405,19 @@ export default function ConfigurePage() {
           </Typography>
 
           <Button
+            variant="outlined"
+            onClick={handleExperience}
+            startIcon={<SportsEsportsIcon />}
+            sx={{ mt: "auto", width: "100%", py: 1.25, borderRadius: "10px", fontSize: ".95rem" }}
+          >
+            Experience your Battlebot in action
+          </Button>
+
+          <Button
             variant="contained"
             onClick={handleBuild}
             endIcon={<ArrowForwardIcon />}
-            sx={{ mt: "auto", width: "100%", py: 1.25, borderRadius: "10px", fontSize: ".95rem" }}
+            sx={{ width: "100%", py: 1.25, borderRadius: "10px", fontSize: ".95rem" }}
           >
             Build My Bot
           </Button>

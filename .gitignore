@@ -21,9 +21,14 @@ kubernetes/*.yaml
 */.env
 */.env.*
 !*/.env.example
+.venv
+.venv.*
+!.venv.example
+*/.venv
+*/.venv.*
 
 # Python (backend)
-.venv/
+
 __pycache__/
 *.pyc
 

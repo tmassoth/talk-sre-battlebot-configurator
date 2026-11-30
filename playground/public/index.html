@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BattleBotForge — Playground</title>
+    <link rel="stylesheet" href="playground.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="back-link" href="/">← Back to configurator</a>
+      <div class="title">⚔️ BattleBotForge Arena</div>
+      <div class="status">
+        <span id="player-count" class="pill">0 bots in arena</span>
+        <span id="conn-status" class="pill pill-warn">connecting…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="arena-wrap">
+        <canvas id="arena" width="1280" height="760"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-card">
+            <h2 id="overlay-title">Connection lost</h2>
+            <p id="overlay-text">Trying to reconnect…</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <h2>Your Battlebot</h2>
+        <div class="bot-card">
+          <div class="bot-swatch" id="bot-swatch"></div>
+          <div class="bot-meta">
+            <div class="bot-name" id="bot-name">—</div>
+            <div class="bot-detail" id="bot-class">—</div>
+            <div class="bot-detail" id="bot-weapon">—</div>
+            <div class="bot-detail" id="bot-power">—</div>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="telemetry-row"><span>Speed</span><strong id="hud-speed">0</strong></div>
+          <div class="telemetry-row"><span>Heading</span><strong id="hud-heading">0°</strong></div>
+        </div>
+
+        <h2>Controls</h2>
+        <div class="controls-help">
+          <div class="keys">
+            <span class="key">↑</span> forward<br />
+            <span class="key">↓</span> reverse<br />
+            <span class="key">←</span> <span class="key">→</span> steer
+          </div>
+        </div>
+
+        <div class="roadmap">
+          <h3>Coming soon</h3>
+          <p>
+            Challenge other customers! Every bot in this arena is already live-synced —
+            multiplayer battles are on the way.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="playground.js"></script>
+  </body>
+</html>

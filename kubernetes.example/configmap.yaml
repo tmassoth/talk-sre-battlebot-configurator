@@ -15,3 +15,39 @@ metadata:
   namespace: battlebot-frontend
 data:
   VITE_MAINTENANCE_MODE: "false"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: battlebot-playground-config
+  namespace: battlebot-playground
+data:
+  # Arena simulation
+  ARENA_WORLD_WIDTH: "1280"
+  ARENA_WORLD_HEIGHT: "760"
+  ARENA_TICK_RATE: "30"
+  ARENA_SNAPSHOT_RATE: "20"
+  ARENA_WALL_RESTITUTION: "0.45"
+  ARENA_BOT_RESTITUTION: "0.6"
+  ARENA_FRICTION: "2.2"
+
+  # Flipper handling
+  ARENA_FLIPPER_ACCEL: "460"
+  ARENA_FLIPPER_MAX_SPEED: "310"
+  ARENA_FLIPPER_TURN_SPEED: "3.6"
+  ARENA_FLIPPER_RADIUS: "26"
+  ARENA_FLIPPER_MASS: "1.0"
+
+  # Spinner handling
+  ARENA_SPINNER_ACCEL: "380"
+  ARENA_SPINNER_MAX_SPEED: "350"
+  ARENA_SPINNER_TURN_SPEED: "3.0"
+  ARENA_SPINNER_RADIUS: "28"
+  ARENA_SPINNER_MASS: "1.1"
+
+  # Hammer handling
+  ARENA_HAMMER_ACCEL: "330"
+  ARENA_HAMMER_MAX_SPEED: "260"
+  ARENA_HAMMER_TURN_SPEED: "2.6"
+  ARENA_HAMMER_RADIUS: "30"
+  ARENA_HAMMER_MASS: "1.3"

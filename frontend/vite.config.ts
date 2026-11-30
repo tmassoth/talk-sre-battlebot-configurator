@@ -15,6 +15,11 @@ export default defineConfig({
     proxy: {
       "/api": "http://localhost:3001",
       "/payment-api": "http://localhost:3002",
+      // Playground (dedicated service, incl. WebSocket arena connection).
+      "/playground": {
+        target: "http://localhost:3003",
+        ws: true,
+      },
     },
   },
 });

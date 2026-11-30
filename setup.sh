@@ -307,6 +307,13 @@ az acr build --registry $ACR_NAME --image $ACR_NAME.azurecr.io/battlebot-fronten
 # docker push $ACR_NAME.azurecr.io/battlebot-frontend:0.0.1
 echo "Finished building and pushing 'frontend' Docker images."  
 
+# Build and push playground image
+echo "Building and pushing 'battlebot-playground' Docker images..."
+az acr build --registry $ACR_NAME --image $ACR_NAME.azurecr.io/battlebot-playground:0.0.1 --file playground/Dockerfile playground/
+# docker build -t $ACR_NAME.azurecr.io/battlebot-playground:0.0.1 ./playground
+# docker push $ACR_NAME.azurecr.io/battlebot-playground:0.0.1
+echo "Finished building and pushing 'battlebot-playground' Docker images."
+
 
 
 
@@ -320,6 +327,7 @@ done
 
 kubectl create ns battlebot-backend
 kubectl create ns battlebot-frontend
+kubectl create ns battlebot-playground
 sleep 2
 kubectl apply -f kubernetes/
 

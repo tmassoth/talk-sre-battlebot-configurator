@@ -29,6 +29,20 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  name: battlebot-playground
+  namespace: battlebot-playground
+spec:
+  selector:
+    app: battlebot-playground
+  ports:
+    - name: http
+      port: 3003
+      targetPort: 3003
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: battlebot-frontend
   namespace: battlebot-frontend
 spec:
